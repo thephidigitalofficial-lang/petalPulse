@@ -1,0 +1,973 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Burgundia";
+  src: url("/fonts/burgundia.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Page Transition — hidden by default, shown only during navigation */
+.page-transition {
+  display: none;
+}
+
+.page-transition.is-active {
+  display: flex;
+}
+
+
+/* Text Animation */
+.line {
+  overflow: hidden !important;
+  display: block;
+  position: relative;
+  padding-top: 0.1em;
+  margin-top: -0.1em;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+  padding-right: 0.1em;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Nav Active */
+.menu-link.w--current .menu-link_dot {
+  display: block;
+}
+
+/* Image Mask */
+.image-mask {
+  background-color: var(--_theme---color--background);
+}
+
+/* Button */
+.button:hover .button-bg {
+  transform: scale(0.95);
+}
+
+@media screen and (max-width: 478px) {
+  .focusWrapper {
+    z-index: 200000;
+  }
+
+  .focusWrapper.pointerAll~.menuAndControls {
+    pointer-events: none !important;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .focus-wrapper {
+    z-index: 200000 !important;
+  }
+
+  .focus-panel {
+    width: 100% !important;
+    border-right: none !important;
+  }
+
+  .buttonCloseFocus {
+    top: 1rem !important;
+    left: auto !important;
+    right: 1rem !important;
+  }
+
+  .focus-close-overlay {
+    display: none !important;
+  }
+
+  .focusMarkeeWrapper {
+    display: none !important;
+  }
+
+  .focusedCollectionTitle {
+    font-size: 2.2rem !important;
+
+
+
+    word-break: break-word;
+  }
+
+  .focusCarousel {
+    left: 0 !important;
+    top: 0 !important;
+    height: 100% !important;
+  }
+
+  .focus-carousel-item {
+    padding: 0.5rem 1.5rem !important;
+  }
+
+  .contextualInfo {
+    display: none !important;
+  }
+
+  .focusCTAs {
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    padding: 0 !important;
+    height: auto !important;
+    bottom: 1.5rem !important;
+    justify-content: center !important;
+  }
+
+  .focusCTAs .button-default {
+    width: calc(100% - 2rem) !important;
+    justify-content: center !important;
+  }
+}
+
+/* Accordion */
+.accordion-css__item-bottom {
+  transition: grid-template-rows 0.6s cubic-bezier(0.625, 0.05, 0, 1);
+}
+
+[data-accordion-status="active"] .accordion-css__item-bottom {
+  grid-template-rows: 1fr;
+}
+
+.accordion-css__item-icon {
+  transition: transform 0.6s cubic-bezier(0.625, 0.05, 0, 1);
+}
+
+[data-accordion-status="active"] .accordion-css__item-icon {
+  transform: rotate(45deg);
+}
+
+.text-size-16px,
+.text-size-12px {
+  font-family: "Manrope", sans-serif !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  font-family: "Manrope", sans-serif !important;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus {
+  outline: 0;
+}
+
+/* Cursor Selection */
+::selection {
+  background: var(--color-mode-default--cursor-select-bg);
+  color: var(--color-mode-default--cursor-select-text);
+}
+
+/* Hide */
+.hide {
+  display: none !important;
+}
+
+.focus-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 700;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* The 60% left panel */
+.focus-panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 75%;
+  height: 100vh;
+  background: var(--_theme---color--background, #fafaf8);
+  overflow: hidden;
+  pointer-events: all;
+  border-right: 1px solid black;
+}
+
+/* Large collection title — top of panel */
+.focus-infos {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding-left: 20px;
+  padding-top: 20px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.focusedCollectionTitle {
+
+  line-height: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: "Burgundia", serif !important;
+}
+
+/* Vertical lerp carousel — above the title */
+.focusCarousel {
+  position: absolute;
+  top: 0;
+  left: 10vw;
+  height: 100% !important;
+  right: 0;
+  height: 100%;
+  z-index: 3;
+}
+
+/* Inner track — translated by lerp loop */
+.focus-carousel-track {
+  will-change: transform;
+}
+
+.focus-carousel-item {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8vh 2vw 12vh;
+  box-sizing: border-box;
+}
+
+.focus-carousel-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  display: block;
+}
+
+/* Contextual info (type ⌀ size) — bottom left of panel */
+.contextualInfo {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 10vh;
+  width: 60%;
+  display: flex;
+  align-items: center;
+  padding-left: 9.25em;
+  margin: 0;
+  z-index: 3;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+/* CTA bar — bottom right of panel */
+.focusCTAs {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  height: 10vh;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding-right: 1.5rem;
+  z-index: 3;
+  pointer-events: all;
+}
+
+/* Thumbnail strip — fixed left rail */
+.focusMarkeeWrapper {
+  position: fixed;
+  left: 0;
+  padding-left: 1rem;
+  bottom: 2.5em;
+  width: 10vw;
+  height: 32em;
+  overflow-y: auto;
+  scrollbar-width: none;
+  display: flex;
+  z-index: 10010;
+  -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent);
+  mask-image: linear-gradient(to bottom, #000 80%, transparent);
+}
+
+.focusMarkeeWrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.focusMarkee {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.focusMarkeeImg {
+  height: 7em;
+  width: 7em;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 4px;
+  object-fit: contain;
+  cursor: pointer;
+  pointer-events: all;
+  display: block;
+  flex-shrink: 0;
+}
+
+.focusMarkeeIndicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 7em;
+  width: 7em;
+  border: 1px solid black;
+  border-radius: 4px;
+  pointer-events: none;
+  z-index: 10;
+  will-change: transform;
+}
+
+/* Close button — rectangle at the panel seam */
+.buttonCloseFocus {
+  position: absolute;
+  top: calc(50% - 24px);
+  left: calc(75% - 24px);
+  width: 48px;
+  height: 48px;
+  border-radius: 0;
+  border: 1px solid black;
+  background: var(--_theme---color--background, #fafaf8);
+  cursor: pointer;
+  z-index: 10000;
+}
+
+.buttonCloseFocus::before,
+.buttonCloseFocus::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18px;
+  height: 1.5px;
+  background-color: black;
+  border-radius: 0;
+  transition: transform 0.25s ease-in-out;
+}
+
+.buttonCloseFocus::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.buttonCloseFocus::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.buttonCloseFocus:hover::before {
+  transform: translate(-50%, -50%) rotate(55deg);
+}
+
+.buttonCloseFocus:hover::after {
+  transform: translate(-50%, -50%) rotate(-55deg);
+}
+
+/* ── Experience (XP) View ───────────────────────── */
+.page-wrapper.screen-height {
+  height: 100vh;
+  overflow: hidden;
+}
+
+.xp-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  z-index: 500;
+}
+
+.xp_section_collection {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 2vw;
+  padding: 5vw 8vw;
+  transform-origin: top left;
+  will-change: transform;
+  cursor: grab;
+}
+
+.xp_section_collection:active {
+  cursor: grabbing;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.column:nth-child(even) {
+  margin-top: 15vw;
+}
+
+.xp_products-collection_item {
+  /* width: 28vw;
+  height: 28vw; */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3vw;
+  will-change: transform;
+}
+
+.xp_products-collection_item img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(0);
+  transform-origin: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* XP filter bar — top centre pill */
+.xp-filter-bar {
+  position: fixed;
+  top: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 0.5rem 1rem;
+  background: var(--_theme---color--background, #fff);
+  border-radius: 2rem;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.xp-color-dot {
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.xp-filter-divider {
+  width: 1px;
+  height: 1rem;
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.xp-type-pill {
+  font-size: 0.65rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 1rem;
+  border: 1px solid currentColor;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.xp-reset-btn {
+  font-size: 0.65rem;
+  padding: 0.2rem 0.5rem;
+  opacity: 0.5;
+  cursor: pointer;
+  border: none;
+}
+
+/* XP bottom controls bar — fixed centre, holds Menu + FilterButton */
+.xp-bottom-controls {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  pointer-events: none;
+}
+
+.xp-bottom-controls>* {
+  pointer-events: auto;
+}
+
+/* FilterButton — white/inverted variant of the Menu component */
+.filter-menu .menu-button_icon {
+  background: #ffffff !important;
+  border-color: rgba(0, 0, 0, 0.12) !important;
+}
+
+.filter-menu .menu-button_line {
+  background: #1a1a1a !important;
+}
+
+.filter-menu .menu-button_txt {
+  color: #1a1a1a !important;
+}
+
+.filter-menu .menu-links {
+  background: #ffffff !important;
+  border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+.filter-menu .menu-link {
+  color: #1a1a1a !important;
+}
+
+.filter-menu .menu-link_dot {
+  background: rgba(0, 0, 0, 0.2) !important;
+  border-color: rgba(0, 0, 0, 0.2) !important;
+}
+
+.filter-menu .menu-link.w--current .menu-link_dot {
+  background: #1a1a1a !important;
+}
+
+/* XP drag + zoom controls — bottom centre overlay */
+.xp-controls-overlay {
+  position: fixed !important;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10000;
+}
+
+
+/* Bottom bar spacing for main content */
+.main-wrapper {
+  padding-bottom: 96px;
+}
+
+
+/* Container alignment */
+.container-col-12,
+.container-col-11,
+.container-col-10,
+.container-col-09,
+.container-col-08,
+.container-col-07,
+.container-col-06 {
+  margin-right: auto !important;
+  margin-left: auto !important;
+}
+
+/* Text clamp */
+.text-clamp-line-01 {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+}
+
+.text-clamp-line-02 {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.text-clamp-line-03 {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.text-clamp-line-04 {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+}
+
+/* Div square */
+.div-square::after {
+  content: "";
+  display: block;
+  padding-bottom: 100%;
+}
+
+/* Focus */
+*[tabindex]:focus-visible,
+input[type="file"]:focus-visible {
+  outline: 0.125rem solid var(--color-mode-default--focus-state);
+  outline-offset: 0.125rem;
+}
+
+/* Lottie */
+.lottie path {
+  stroke: currentColor;
+  fill: currentColor;
+}
+
+/* Rich text reset */
+.w-richtext> :not(div):first-child,
+.w-richtext>div:first-child> :first-child {
+  margin-top: 0 !important;
+}
+
+.w-richtext> :last-child,
+.w-richtext ol li:last-child,
+.w-richtext ul li:last-child {
+  margin-bottom: 0;
+}
+
+/* Underline link */
+.underline-link::before,
+.underline-link.is--alt::before,
+.underline-link.is--alt::after {
+  content: "";
+  position: absolute;
+  bottom: 0em;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--_theme---color--body-text);
+  transition: transform 0.735s cubic-bezier(0.625, 0.05, 0, 1);
+  transform-origin: right;
+  transform: scaleX(0) rotate(0.001deg);
+}
+
+.underline-link:hover::before {
+  transform-origin: left;
+  transform: scaleX(1) rotate(0.001deg);
+}
+
+
+
+/* Nav active current */
+.navlink.is-page.w-inline-block.w--current .navlink-bg_fill.is-current {
+  display: block;
+}
+
+.navlink.is-page.w-inline-block.w--current .navlink-text.is-mask {
+  display: none;
+}
+
+/* CMS section behavior */
+[data-cms-section]:not(:has(.w-dyn-item)) {
+  display: none;
+}
+
+/* Scaling */
+:root {
+  --size-unit: 16;
+  --size-container-ideal: 1920;
+  --size-container-min: 1280px;
+  --size-container-max: 1920px;
+  --size-container: clamp(var(--size-container-min), 100vw, var(--size-container-max));
+  --size-font: calc(var(--size-container) / (var(--size-container-ideal) / var(--size-unit)));
+}
+
+@media screen and (max-width: 991px) {
+  :root {
+    --size-container-ideal: 834;
+    --size-container-min: 768px;
+    --size-container-max: 991px;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  :root {
+    --size-container-ideal: 767;
+    --size-container-min: 480px;
+    --size-container-max: 767px;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  :root {
+    --size-container-ideal: 479;
+    --size-container-min: 320px;
+    --size-container-max: 479px;
+  }
+}
+
+/* Display */
+@media screen and (min-width: 992px) {
+
+  .hide,
+  .hide-desktop {
+    display: none !important;
+  }
+}
+
+@media screen and (min-width: 480px) {
+
+  .hide,
+  .hide-desktop-tablet {
+    display: none !important;
+  }
+}
+
+@media screen and (max-width: 991px) {
+
+  .hide,
+  .hide-tablet-mobile {
+    display: none !important;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .hide-mobile-landscape {
+    display: none !important;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .hide-mobile {
+    display: none !important;
+  }
+}
+
+/* Spacing */
+.margin-0 {
+  margin: 0rem !important;
+}
+
+.padding-0 {
+  padding: 0rem !important;
+}
+
+.margin-top {
+  margin-right: 0rem !important;
+  margin-bottom: 0rem !important;
+  margin-left: 0rem !important;
+}
+
+.padding-top {
+  padding-right: 0rem !important;
+  padding-bottom: 0rem !important;
+  padding-left: 0rem !important;
+}
+
+.margin-right {
+  margin-top: 0rem !important;
+  margin-bottom: 0rem !important;
+  margin-left: 0rem !important;
+}
+
+.padding-right {
+  padding-top: 0rem !important;
+  padding-bottom: 0rem !important;
+  padding-left: 0rem !important;
+}
+
+.margin-bottom {
+  margin-top: 0rem !important;
+  margin-right: 0rem !important;
+  margin-left: 0rem !important;
+}
+
+.padding-bottom {
+  padding-top: 0rem !important;
+  padding-right: 0rem !important;
+  padding-left: 0rem !important;
+}
+
+.margin-left {
+  margin-top: 0rem !important;
+  margin-right: 0rem !important;
+  margin-bottom: 0rem !important;
+}
+
+.padding-left {
+  padding-top: 0rem !important;
+  padding-right: 0rem !important;
+  padding-bottom: 0rem !important;
+}
+
+.margin-horizontal {
+  margin-top: 0rem !important;
+  margin-bottom: 0rem !important;
+}
+
+.padding-horizontal {
+  padding-top: 0rem !important;
+  padding-bottom: 0rem !important;
+}
+
+.margin-vertical {
+  margin-right: 0rem !important;
+  margin-left: 0rem !important;
+}
+
+.padding-vertical {
+  padding-right: 0rem !important;
+  padding-left: 0rem !important;
+}
+
+/* Explore button: lift above the product image strip that covers it */
+.explore-button {
+  z-index: 10;
+  pointer-events: all !important;
+}
+
+/* Hide explore button on grid cards on mobile */
+@media screen and (max-width: 767px) {
+  .explore-button {
+    display: none !important;
+  }
+}
+
+/* ── Responsive collection grid ── */
+
+/* Tablet: 2 columns */
+@media screen and (max-width: 991px) {
+  .collection_grid {
+    grid-template-columns: 1fr 1fr !important;
+    grid-column-gap: 0.75em !important;
+    grid-row-gap: 1.5em !important;
+
+  }
+}
+
+/* Mobile: 2-column vertical scroll */
+@media screen and (max-width: 767px) {
+  .collection_wrapper {
+    overflow: visible;
+    width: 100%;
+  }
+
+  .collection_list {
+    overflow: visible !important;
+    width: 100%;
+  }
+
+  .collection_grid {
+    grid-template-columns: 1fr 1fr !important;
+    grid-template-rows: unset !important;
+    grid-auto-flow: row !important;
+    grid-auto-columns: unset !important;
+    grid-column-gap: 0.75em !important;
+    grid-row-gap: 0.75em !important;
+    min-width: unset;
+  }
+}
+
+/* Detail page hero — mobile stacks vertically */
+@media screen and (max-width: 767px) {
+  .detail-hero {
+    flex-direction: column !important;
+  }
+
+  .detail-hero-image {
+    width: 100% !important;
+    height: 50vh !important;
+    position: relative !important;
+    top: auto !important;
+  }
+
+  .detail-hero-info {
+    width: 100% !important;
+    padding: 2rem 1.5rem 3rem !important;
+  }
+}
+
+/* ── Petal Pulse Hero ───────────────────────────────── */
+
+@keyframes petalDrift {
+  0% {
+    transform: translateY(100vh) rotate(0deg) scale(1);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.7;
+  }
+
+  90% {
+    opacity: 0.5;
+  }
+
+  100% {
+    transform: translateY(-12vh) rotate(360deg) scale(0.6);
+    opacity: 0;
+  }
+}
+
+@keyframes marqueeSlide {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-33.333%);
+  }
+}
+
+@keyframes gradShift {
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* ── Floating petals ── */
+.petal-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.petal-float {
+  position: absolute;
+  bottom: -60px;
+  left: var(--x, 50%);
+  width: var(--size, 24px);
+  height: calc(var(--size, 24px) * 1.5);
+  animation: petalDrift 12s var(--delay, 0s) infinite ease-in-out;
+  will-change: transform;
+}
+
+/* ── Marquee track (flex row, animated) ── */
+.hero-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeSlide 28s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

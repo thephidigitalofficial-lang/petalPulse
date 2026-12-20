@@ -1,0 +1,52 @@
+
+> main@0.1.0 build
+> next build
+
+[33m[1m⚠[22m[39m Warning: Next.js inferred your workspace root, but it may not be correct.
+ We detected multiple lockfiles and selected the directory of /Users/apple/Desktop/projects/package-lock.json as the root directory.
+ To silence this warning, set `turbopack.root` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack#root-directory for more information.
+ Detected additional lockfiles: 
+   * /Users/apple/Desktop/projects/petalPulseWeb/package-lock.json
+
+[1m[38;2;173;127;168m▲ Next.js 16.2.10[39m[22m (Turbopack)
+- Environments: .env
+
+[?25l[37m[1m [22m[39m Running TypeScript  [36m.[39m[2K[1G[?25h[?25l[37m[1m [22m[39m Finished TypeScript in 46ms  [36m.[39m[2K[1G[?25h[37m[1m [22m[39m Finished TypeScript in 46ms    [32m[1m✓[22m[39m Finished TypeScript in 46ms 
+[37m[1m [22m[39m Creating an optimized production build ...
+[32m[1m✓[22m[39m Compiled successfully in 2.1s
+[?25l[37m[1m [22m[39m Collecting page data using 7 workers  [36m.[39m[2K[1G[37m[1m [22m[39m Collecting page data using 7 workers  [36m..[39m[2K[1G[37m[1m [22m[39m Collecting page data using 7 workers  [36m...[39m[2K[1G[37m[1m [22m[39m Collecting page data using 7 workers  [36m.[39m[2K[1G[37m[1m [22m[39m Collecting page data using 7 workers  [36m..[39m[2K[1G[37m[1m [22m[39m Collecting page data using 7 workers  [36m...[39m[2K[1G[37m[1m [22m[39m Collecting page data using 7 workers  [36m.[39m[2K[1G[37m[1m [22m[39m Collecting page data using 7 workers  [36m..[39m[2K[1G[37m[1m [22m[39m Collecting page data using 7 workers  [36m...[39m[2K[1G[37m[1m [22m[39m Collecting page data using 7 workers  [36m.[39m[2K[1G[?25h[37m[1m [22m[39m Collecting page data using 7 workers in 1884ms    [32m[1m✓[22m[39m Collecting page data using 7 workers in 1884ms 
+[?25l[37m[1m [22m[39m Generating static pages using 7 workers (0/19)  [36m[    ][39m[2K[1G[1A[2K[1G[37m[1m [22m[39m Generating static pages using 7 workers (8/19)  [36m[=   ][39m[2K[1G[1A[2K[1G[37m[1m [22m[39m Generating static pages using 7 workers (8/19)  [36m[==  ][39m[2K[1G[1A[2K[1G[37m[1m [22m[39m Generating static pages using 7 workers (8/19)  [36m[=== ][39m[2K[1G[1A[2K[1G[37m[1m [22m[39m Generating static pages using 7 workers (8/19)  [36m[ ===][39m[2K[1G[1A[2K[1G[37m[1m [22m[39m Generating static pages using 7 workers (8/19)  [36m[  ==][39m[2K[1G[1A[2K[1G[37m[1m [22m[39m Generating static pages using 7 workers (8/19)  [36m[   =][39m[2K[1G[1A[2K[1G[?25h[32m[1m✓[22m[39m Generating static pages using 7 workers (19/19) in 1278ms
+[?25l[37m[1m [22m[39m Finalizing page optimization  [36m.[39m[2K[1G[?25h[33m[1m⚠[22m[39m [33mStatically exporting a Next.js application via `next export` disables API routes and middleware.[39m
+[33mThis command is meant for static-only hosts, and is [1mnot necessary to make your application static.[22m[39m
+[33mPages in your application without server-side data dependencies will be automatically statically exported by `next build`, including pages powered by `getStaticProps`.[39m
+[33mLearn more: https://nextjs.org/docs/messages/api-routes-static-export[39m
+[?25l [36m.[39m [?25l[37m[1m [22m[39m Exporting using 7 workers (0/19)  [36m[    ][39m[2K[1G [36m..[39m [2K[1G[37m[1m [22m[39m Exporting using 7 workers (0/19)  [36m[=   ][39m[2K[1G[?25h[2K[1G[?25h[32m[1m✓[22m[39m Exporting using 7 workers (19/19) in 312ms
+[?25l [36m.[39m [2K[1G [36m..[39m [2K[1G[?25h[37m[1m [22m[39m Finalizing page optimization in 552ms    [32m[1m✓[22m[39m Finalizing page optimization in 552ms 
+
+[4mRoute (pages)[24m
+┌ ○ /
+├   /_app
+├ ○ /404
+├ ○ /about-us ([33m1207 ms[39m)
+├ ○ /addresses
+├ ƒ /api/hello
+├ ○ /auth/forgot-password ([33m1207 ms[39m)
+├ ○ /auth/login ([33m1207 ms[39m)
+├ ○ /auth/reset-password
+├ ○ /auth/signup
+├ ○ /auth/verify-otp
+├ ○ /checkout/delivery-address
+├ ○ /checkout/success
+├ ○ /contact-us ([33m1207 ms[39m)
+├ ○ /details/[id]
+├ ○ /orders/[groupId] ([33m1207 ms[39m)
+├ ○ /privacy-policy
+├ ○ /profile ([33m1207 ms[39m)
+├ ○ /return-policy ([33m1207 ms[39m)
+└ ○ /terms ([33m1207 ms[39m)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+[?25h⠙[1G[0K
